@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import { setServers } from "node:dns";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -11,6 +12,7 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json({ limit: "2mb" }));
 
+setServers(["8.8.8.8", "1.1.1.1"]);
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
