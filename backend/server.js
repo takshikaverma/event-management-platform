@@ -17,9 +17,11 @@ if (process.env.NODE_ENV !== "production") {
 
 const app = express();
 
+
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://event-management-platform-sepia-three.vercel.app"
+  "https://event-management-platform-sepia-three.vercel.app",
+  "https://event-management-platform-git-main-takshika.vercel.app"
 ];
 
 app.use(
